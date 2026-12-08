@@ -1,0 +1,15 @@
+Pon aquí las fotos reales con estos nombres exactos (JPG, cuadradas se ven mejor):
+
+  cap1.jpg   La Fiesta PetroTal          cap10.jpg  Chimbote
+  cap2.jpg   ¿Amigas?                    cap11.jpg  La peor pedida del mundo
+  cap3.jpg   Operación Barranco          cap12.jpg  Los peluches
+  cap4.jpg   Friendzone Simulator        cap13.jpg  Miami
+  cap5.jpg   Distancia                   cap14.jpg  Flores amarillas
+  cap6.jpg   Error de comunicación       cap15.jpg  Roommates DLC
+  cap7.jpg   Las 30 baterías             cap16.jpg  Los días difíciles
+  cap8.jpg   Fauna                       cap17.jpg  Work and Travel
+  cap9.jpg   Ahora sí se acordó          secreta.jpg  Rincón secreto
+
+  (cap18 a cap21 se usan cuando se desbloqueen esos capítulos)
+
+Textos, fechas y frases de cada Polaroid: js/historia.js

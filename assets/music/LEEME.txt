@@ -1,0 +1,17 @@
+La música de cada capítulo es el campo "musica" en js/historia.js. Puede ser:
+  - un link de YouTube  → suena el video tal cual, con el reproductor oficial (oculto)
+  - un mp3 de esta carpeta, ej. 'assets/music/plan-fomo.mp3'
+Si no se puede reproducir, ese capítulo suena con su propio tema chiptune.
+
+YouTube funciona en GitHub Pages (con internet). NO funciona abriendo index.html con doble clic.
+
+Probado el 2026-12-08: los 17 suenan.
+  Los videos de cap2, 4, 6, 9, 12 y 15 que mandaste eran del canal "8BITS MUSIC", que no deja
+  insertarlos (error 150). Se cambiaron por otra versión de la misma canción:
+    cap2  Tarot        → instrumental oficial         il2ck3FzgN8
+    cap4  Un x100to    → remix de Tomy DJ             5ePNO-_2QWM   (alternativa piano: 09D-0TvUzbs)
+    cap6  Ignorantes   → instrumental                 BOkIv3HCxYY
+    cap9  Un Preview   → piano instrumental           0WrlItSwEV4   (no existe versión 8-bit que se pueda insertar)
+    cap12 MIA          → 8-bit (8-Bit Arcade)         LvNARyNrlBo
+    cap15 Caro         → 8-bit (8-Bit Arcade)         JQX7vEnMyJQ
+  Si un día YouTube bloquea alguno, ese capítulo suena con su chiptune propio.

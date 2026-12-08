@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#cdb8ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>De pompadres a nobias</title>
+<link rel="stylesheet" href="css/estilo.css?v=8">
+</head>
+<body>
+<div id="consola">
+  <div id="marco">
+    <div id="pantalla">
+      <canvas id="lienzo" width="240" height="160"></canvas>
+
+      <div id="titulo" class="capa ver">
+        <div class="t-logo">
+          <div class="t-l1">DE POMPADRES</div>
+          <div class="t-l2">A NOBIAS</div>
+        </div>
+        <div class="t-sub" id="t-sub"></div>
+        <div class="t-ded" id="t-ded"></div>
+        <div class="t-tocar" id="t-tocar">TOCA PARA EMPEZAR</div>
+        <div class="t-opciones lista" id="t-opciones"></div>
+      </div>
+
+      <div id="dialogo" class="capa">
+        <div class="d-nombre" id="d-nombre"></div>
+        <div class="d-texto" id="d-texto"></div>
+        <div class="d-flecha">▼</div>
+      </div>
+      <div id="d-opciones" class="caja lista"></div>
+
+      <div id="menu" class="caja lista"></div>
+
+      <div id="panel" class="capa">
+        <div class="p-cab"><span id="p-titulo"></span><span class="p-volver">B: volver</span></div>
+        <div class="p-cuerpo" id="p-cuerpo"></div>
+      </div>
+
+      <div id="hud"><span id="hud-i"></span><span id="hud-d"></span></div>
+      <div id="mj-centro"></div>
+
+      <div id="resultado" class="capa">
+        <div class="r-caja">
+          <div class="r-cap" id="r-cap"></div>
+          <div class="r-est" id="r-est"></div>
+          <div class="r-txt" id="r-txt"></div>
+          <div class="r-pts" id="r-pts"></div>
+          <div class="r-det" id="r-det"></div>
+          <div class="r-ops lista" id="r-ops"></div>
+        </div>
+      </div>
+
+      <div id="visor" class="capa">
+        <div class="v-pola"><div id="v-img"></div><div class="v-frase" id="v-frase"></div></div>
+        <div class="v-info">
+          <div class="v-top" id="v-top"></div>
+          <div class="v-fecha" id="v-fecha"></div>
+          <div class="v-cap" id="v-cap"></div>
+          <div class="v-hint">A: continuar</div>
+        </div>
+      </div>
+
+      <div id="tarjeta" class="capa">
+        <div class="tj-n" id="tj-n"></div>
+        <div class="tj-t" id="tj-t"></div>
+        <div class="tj-f" id="tj-f"></div>
+      </div>
+
+      <div id="aviso"></div>
+      <div id="fundido"></div>
+    </div>
+  <button id="btn-musica" type="button" aria-label="Música encendida o apagada">🔊 MÚSICA</button>
+  </div>
+
+  <div id="ayuda">Flechas / WASD: mover · Z o Espacio: A · X: B · Enter: START · Tab: SELECT</div>
+
+  <div id="controles">
+    <div id="izq">
+      <div id="cruz">
+        <div class="cz-h"></div><div class="cz-v"></div><div class="cz-c"></div>
+        <span class="fl fl-ar">▲</span><span class="fl fl-ab">▼</span><span class="fl fl-iz">◀</span><span class="fl fl-de">▶</span>
+      </div>
+      <div id="stick"><div id="stick-pomo"></div></div>
+      <div id="stick-hint">toca y arrastra</div>
+    </div>
+    <div id="botones">
+      <button class="bt bt-b" data-b="B">B</button>
+      <button class="bt bt-a" data-b="A">A</button>
+    </div>
+    <div id="sel-start">
+      <div class="ps"><button class="pill" data-b="SELECT" aria-label="SELECT"></button><span>SELECT <b id="sel-modo">✚</b></span></div>
+      <div class="ps"><button class="pill" data-b="START" aria-label="START"></button><span>START</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/historia.js?v=8"></script>
+<script src="js/sprites.js?v=8"></script>
+<script src="js/musica.js?v=8"></script>
+<script src="js/minijuegos.js?v=8"></script>
+<script src="js/juego.js?v=8"></script>
+</body>
+</html>
