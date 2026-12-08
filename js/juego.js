@@ -63,7 +63,7 @@
   }
   /* ---- controles táctiles: preferencias del aparato (no de la partida) ---- */
   const CLAVE_CTRL = 'pompadre.controles';
-  const CTRL = (() => { try { return Object.assign({ modo: 'cruz', vibrar: true }, JSON.parse(localStorage.getItem(CLAVE_CTRL) || '{}')); } catch (e) { return { modo: 'cruz', vibrar: true }; } })();
+  const CTRL = (() => { try { return Object.assign({ modo: 'stick', vibrar: true }, JSON.parse(localStorage.getItem(CLAVE_CTRL) || '{}')); } catch (e) { return { modo: 'stick', vibrar: true }; } })();
   function guardarCtrl() { try { localStorage.setItem(CLAVE_CTRL, JSON.stringify(CTRL)); } catch (e) { /* nada */ } }
   function vib(ms) { if (CTRL.vibrar && navigator.vibrate) try { navigator.vibrate(ms || 8); } catch (e) { /* nada */ } }
   ent.eje = [0, 0];   // vector analógico del joystick (-1..1); [0,0] con la cruceta
@@ -922,6 +922,9 @@
     if (document.hidden) { guardar(); MU.suspender(); ent.tenidas.clear(); }
     else MU.reanudar();
   });
+
+  // iPhone solo deja empezar audio/video dentro de un toque real (al levantar el dedo) o una tecla
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach(ev => document.addEventListener(ev, () => MU.gesto(), true));
 
   /* =============== arranque =============== */
   $('t-sub').textContent = H.subtitulo;

@@ -163,7 +163,7 @@ window.MUSICA = (function () {
     if (ytListo) return ytListo;
     ytListo = new Promise((ok, mal) => {
       const caja = document.createElement('div');
-      caja.style.cssText = 'position:fixed;left:-420px;top:0;width:200px;height:200px;opacity:0;pointer-events:none;';
+      caja.style.cssText = 'position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0.01;z-index:-1;pointer-events:none;';  // a la vista (detrás de la consola): Safari no reproduce iframes fuera de pantalla
       caja.setAttribute('aria-hidden', 'true');
       const div = document.createElement('div'); div.id = 'yt-musica'; caja.appendChild(div); document.body.appendChild(caja);
       window.onYouTubeIframeAPIReady = () => {
@@ -182,7 +182,7 @@ window.MUSICA = (function () {
   }
   function ytCambio(e) {
     const w = ytEspera; if (!w || w.mi !== gen) return;
-    if (e.data === 1 && !ytActivo) { ytActivo = true; volYt(100, FADE + 0.3); }               // empezó a sonar
+    if (e.data === 1 && !ytActivo) { apagarSynth(); ytActivo = true; volYt(100, FADE + 0.3); } // empezó a sonar (si sonaba el chiptune de puente, se apaga)
     if (e.data === 0 && ytActivo) { yt.seekTo(w.inicio, true); yt.playVideo(); }              // terminó: otra vez
   }
   const ytErrores = {};
@@ -191,7 +191,7 @@ window.MUSICA = (function () {
     ytErrores[w.src] = e && e.data;
     faltan.add(w.src);                                                                         // video borrado o sin permiso para insertarse
     ytEspera = null; ytActivo = false; try { yt.stopVideo(); } catch (x) { /* nada */ }
-    tocarSynth(w.respaldo, w.mi);
+    if (!timer) tocarSynth(w.respaldo, w.mi);
   }
   function volYt(v, seg, alTerminar) {
     if (ytVolTimer) clearInterval(ytVolTimer);
@@ -211,7 +211,9 @@ window.MUSICA = (function () {
       ytEspera = { mi, respaldo, src, inicio: info.inicio };
       try { yt.setVolume(0); yt.loadVideoById({ videoId: info.id, startSeconds: info.inicio }); } catch (e) { caer(); return; }
       // si en 8 s no suena (sin internet, celular que bloquea el autoplay), suena el chiptune
-      setTimeout(() => { if (gen === mi && !ytActivo) caer(); }, 8000);
+      // iPhone no deja arrancar sin un toque: mientras tanto suena el chiptune y el video queda listo;
+      // con el siguiente toque en la pantalla (gesto) arranca la canción.
+      setTimeout(() => { if (gen === mi && !ytActivo && ytEspera && !timer) tocarSynth(respaldo, mi); }, 2500);
     };
     const ir = () => setTimeout(empezar, Math.max(0, finFade - performance.now()));
     if (yt && yt.loadVideoById) ir(); else cargarYoutube().then(ir, caer);
@@ -411,5 +413,18 @@ window.MUSICA = (function () {
   function reanudar() { if (ctx && ctx.state === 'suspended') ctx.resume(); if (audio && audioActivo) { const p = audio.play(); if (p && p.catch) p.catch(() => { /* nada */ }); } if (yt && ytActivo) try { yt.playVideo(); } catch (e) { /* nada */ } }
 
   const estado = () => ({ actual, chiptune: !!timer, archivo: audioActivo ? audio.src : null, youtube: ytActivo && ytEspera ? ytEspera.src : null, pausado: audio ? audio.paused : null, vol: ruteado ? +audioGain.gain.value.toFixed(2) : audio && audio.volume });
-  return { iniciar, tocar, parar, jingle, sfx, blip, activar, suspender, reanudar, estado, ytErrores };
+  function apagarSynth() {
+    if (!timer || !ctx) return;
+    clearInterval(timer); timer = null;
+    const viejo = musicaBus, t = ctx.currentTime;
+    viejo.gain.cancelScheduledValues(t); viejo.gain.setValueAtTime(viejo.gain.value, t); viejo.gain.linearRampToValueAtTime(0, t + FADE);
+    setTimeout(() => viejo.disconnect(), FADE * 1000 + 400);
+    nuevoBus(0);
+  }
+  // Llamar DENTRO de cada toque/tecla: es lo único que deja a iPhone empezar el video
+  function gesto() {
+    iniciar();
+    if (yt && ytEspera && !ytActivo && ytEspera.mi === gen) try { yt.playVideo(); } catch (e) { /* nada */ }
+  }
+  return { gesto, iniciar, tocar, parar, jingle, sfx, blip, activar, suspender, reanudar, estado, ytErrores };
 })();
